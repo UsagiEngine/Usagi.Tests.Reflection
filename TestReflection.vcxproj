@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="UnitTest|x64">
+      <Configuration>UnitTest</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <ProjectGuid>{c06011e4-c57f-47a4-a81f-e5ec70cf7e67}</ProjectGuid>
+    <RootNamespace>TestReflection</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup>
+    <!-- ConfigurationType MUST be specified BEFORE importing Microsoft.Cpp.props. -->
+    <!-- Otherwise all projects become Application. -->
+    <ConfigurationType>Application</ConfigurationType>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='UnitTest'">
+    <ConfigurationType>Application</ConfigurationType>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <!-- But include paths must be defined AFTER importing Microsoft.Cpp.props. -->
+  <PropertyGroup>
+    <IncludePath>$(Usagi_IncludePaths);$(IncludePath)</IncludePath>
+    <LibraryPath>$(Usagi_LibraryPaths);$(LibraryPath)</LibraryPath>
+    <ExternalIncludeDirectories>$(ProjectDir);$(ExternalIncludeDirectories)</ExternalIncludeDirectories>
+  </PropertyGroup>
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros">
+  </PropertyGroup>
+  <ItemGroup>
+    <ClCompile Include="bloomberg\b-issue-239-deduced-this-call-op-overloaded.cpp" />
+    <ClCompile Include="general\msvc-meta-mangling.cpp" />
+    <ClCompile Include="general\reflection-overloads.cpp" />
+    <ClCompile Include="spec\expr.reflect.1.unary.cpp" />
+    <ClCompile Include="p2996\p2996-e12-UniversalFormatter-fail.cpp" />
+    <ClCompile Include="p2996\p2996-e14-StructToTuple.cpp" />
+    <ClCompile Include="p2996\p2996-e6-EnumToString.cpp" />
+    <ClCompile Include="spec\expr.reflect.10.data.layout.cpp" />
+    <ClCompile Include="spec\expr.reflect.11.ranges.cpp" />
+    <ClCompile Include="spec\expr.reflect.12.lambdas.cpp" />
+    <ClCompile Include="spec\expr.reflect.13.bases.cpp" />
+    <ClCompile Include="spec\expr.reflect.14.values.cpp" />
+    <ClCompile Include="spec\expr.reflect.15.bitfields.cpp" />
+    <ClCompile Include="spec\expr.reflect.16.sfinae.cpp" />
+    <ClCompile Include="spec\expr.reflect.17.methods.cpp" />
+    <ClCompile Include="spec\expr.reflect.18.access_context.cpp" />
+    <ClCompile Include="spec\expr.reflect.19.classification.cpp" />
+    <ClCompile Include="spec\expr.reflect.20.deprecations.cpp" />
+    <ClCompile Include="spec\expr.reflect.21.source_location.cpp" />
+    <ClCompile Include="spec\expr.reflect.22.navigation.cpp" />
+    <ClCompile Include="spec\expr.reflect.23.linkage.cpp" />
+    <ClCompile Include="spec\expr.reflect.3.query.identifiers.cpp" />
+    <ClCompile Include="spec\expr.reflect.4.query.members.cpp" />
+    <ClCompile Include="spec\expr.reflect.5.query.templates.cpp" />
+    <ClCompile Include="spec\expr.reflect.6.query.functions.cpp" />
+    <ClCompile Include="spec\expr.reflect.7.query.enumerators.cpp" />
+    <ClCompile Include="spec\expr.reflect.8.access.cpp" />
+    <ClCompile Include="spec\expr.reflect.9.substitution.cpp" />
+    <ClCompile Include="spec\expr.reflect.invalid_bases-fail-check.cpp" />
+    <ClCompile Include="spec\expr.reflect.invalid_ns_members-fail-check.cpp" />
+    <ClCompile Include="spec\expr.reflect.invalid_via-fail-check.cpp" />
+    <ClCompile Include="spec\prop.p1306.expansion.cpp" />
+    <ClCompile Include="spec\prop.p3289.consteval.block.cpp" />
+    <ClCompile Include="spec\prop.p3491.static.injection.cpp" />
+    <ClCompile Include="usagi\refl-template-params.cpp" />
+    <ClInclude Include="p2996\p2996-e15-CatTuple.hpp" />
+    <ClInclude Include="p2996\p2996-e7-CommandLineParser.hpp" />
+    <ClInclude Include="CommandLineParser2.hpp" />
+    <ClInclude Include="bloomberg\b-issue-120-meta-mangling.hpp" />
+    <ClCompile Include="p2996\p2996-e4-IntegerSequence.cpp" />
+    <ClCompile Include="p2996\p2996-e3-ListOfSizes.cpp" />
+    <ClCompile Include="p2996\p2996-e16-MakeNamedTuple2.cpp" />
+    <ClCompile Include="p2996\p2996-e16-MakeNamedTuple1.cpp" />
+    <ClCompile Include="p2996\p2996-e5-MemberLayout.cpp" />
+    <ClInclude Include="p2996\p2996-e10-StructOfArray.hpp" />
+    <ClCompile Include="p2996\p2996-e17-TicketCounter.cpp" />
+    <ClInclude Include="p2996\p2996-e8-Tuple.hpp" />
+    <ClInclude Include="p2996\p2996-e9-Variant.hpp" />
+    <ClInclude Include="p2996\p2996-example-tests.hpp" />
+    <ClCompile Include="spec\expr.reflect.2.splice.expr.cpp" />
+    <ClCompile Include="spec\expr.reflect.2.splice.nested.cpp" />
+    <ClCompile Include="spec\expr.reflect.2.splice.types.cpp" />
+    <ClInclude Include="spec\registry.hpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="main.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
